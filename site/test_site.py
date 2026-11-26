@@ -225,7 +225,10 @@ def run(base):
         assert not errors, errors
         for stamp, stage in [('2026-11-24T09:00:00+09:00', 'open'),
                              ('2026-11-25T17:59:00+09:00', 'open'),
-                             ('2026-11-25T18:01:00+09:00', 'docs'),
+                             ('2026-11-25T18:00:00+09:00', 'docs'),
+                             ('2026-11-26T09:00:00+09:00', 'docs'),
+                             ('2026-11-27T11:59:59+09:00', 'docs'),
+                             ('2026-11-27T12:00:00+09:00', 'closed'),
                              ('2026-11-27T12:01:00+09:00', 'closed')]:
             boundary = browser.new_context()
             boundary.add_init_script(CLOCK.replace('2026-09-29T09:00:00+09:00', stamp))
@@ -242,13 +245,38 @@ def run(base):
             else:
                 expect(bp.locator('#pace-plan-wrap')).to_be_hidden()
                 expect(bp.locator('#pace-message')).to_contain_text('書類' if stage == 'docs' else '受付は終了')
+                expect(bp.get_by_role('link', name='公式サイトでエントリー')).to_have_count(0)
                 bp.goto(f'{base}/index.html')
+                expect(bp.get_by_role('link', name='公式サイトでエントリー')).to_have_count(0)
+                primary = bp.locator('main .hero-main a.primary:visible')
                 if stage == 'docs':
-                    expect(bp.locator('#late-banner')).to_contain_text('エントリー済みの方へ')
-                    expect(bp.locator('#late-banner a')).to_have_attribute('href', 'entry.html')
+                    expect(primary).to_have_text('応募書類を作る・点検する')
+                    expect(bp.locator('.hero-main')).to_contain_text('エントリーを済ませた方へ')
+                    expect(bp.locator('.days-chip:visible')).to_have_attribute('href', 'application.html')
+                    primary.click()
+                    expect(bp).to_have_url(f'{base}/application.html')
+                    expect(bp.locator('main .during-docs')).to_contain_text('メールで提出')
+                    bp.goto(f'{base}/index.html')
+                    bp.get_by_role('link', name='見本に沿って仕上げる手順').click()
+                    expect(bp).to_have_url(f'{base}/entry.html#finish')
+                    expect(bp.locator('#finish')).to_be_visible()
                 else:
-                    expect(bp.locator('#late-banner')).to_be_hidden()
+                    expect(primary).to_have_attribute('href', 'schedule.html#tournament')
+                    expect(bp.locator('.days-chip:visible')).to_have_text('第7回の受付終了')
+                    assert 'メールで提出してください' not in bp.inner_text('main')
             boundary.close()
+        # An already-open tab must switch its main action without a reload.
+        transition = browser.new_context(timezone_id='America/Los_Angeles')
+        transition.route('**/*', lambda route: route.continue_() if route.request.url.startswith(base) else route.fulfill(status=200, body=''))
+        live = transition.new_page()
+        live.clock.install(time='2026-11-25T17:59:55+09:00')
+        live.goto(f'{base}/index.html')
+        expect(live.get_by_role('link', name='公式サイトでエントリー')).to_be_visible()
+        live.clock.fast_forward(5000)
+        expect(live.locator('.hero-main a.primary:visible')).to_have_attribute('href', 'application.html')
+        live.clock.fast_forward(42 * 60 * 60 * 1000)
+        expect(live.locator('.hero-main a.primary:visible')).to_have_attribute('href', 'schedule.html#tournament')
+        transition.close()
         print('PASS: 11/24, entry cutoff and document cutoff boundary plans')
         # 終盤の道筋: 登録が先、応募書類は連休で。日付ごとの切り替わりとトップの案内を確かめる。
         for stamp, count, label, message, banner in [

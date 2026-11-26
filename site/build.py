@@ -437,6 +437,11 @@ def main():
     env.globals["entry_deadline"] = entry_end  # ヘッダーの締切チップ用（全ページ）
     env.globals["docs_deadline"] = docs_end    # 書類提出締切（チップ・カウントダウンの第二段階表示用）
 
+    env.globals["docs_deadline_label"] = dt.datetime.fromisoformat(docs_end).strftime("%m/%d %H:%M")
+    env.globals["submission_source"] = benefit["event"]["application_process"]["provenance"]["source_url"]
+    env.globals["closed_message"] = entry_def["pace"]["closed_message"]
+    env.globals["docs_message"] = entry_def["pace"]["closed_message_docs"]
+
     # インタビュー指示文: テーマ×要素（旧システム53項目の蒸留）をデータから組み立てる
     prompt_text = interview_prompt(entry_def)
     # プリフィルURLが長すぎるとAI側で受け取れない・途中で切れる。上限8000字を超えたらビルドを止める

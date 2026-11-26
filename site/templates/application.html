@@ -3,6 +3,8 @@
 {% block desc %}公式要項と経験者の知見をもとに材料をそろえ、提出フォーマットに沿った作成と完成稿の品質チェックをAIと進めます。{% endblock %}
 {% block main %}
 <h1>材料をそろえて、応募書類にする</h1>
+<p class="during-docs"><strong>エントリー済みの方の提出期限は {{ docs_deadline_label }}（日本時間）です。</strong> 事務局の案内に沿って、完成稿をPDFに変換してメールで提出してください。<a href="{{ submission_source }}">公式の提出手順</a></p>
+<p class="after-docs">{{ closed_message }}</p>
 <p class="lead">調べる → 材料をそろえる → フォーマットで作る → 完成稿を点検する。準備の文脈を残して、普段のAIと続きを進められます。</p>
 <p>入力とファイルの読込みはこのブラウザ内で行います。検索・文章作成・内容の評価は、指示文と資料を渡した先のAIで行います。AIに渡す内容はダウンロード前に確認できます。</p>
 <p id="application-save" class="save-status"></p><p id="application-message" role="status" aria-live="polite"></p>

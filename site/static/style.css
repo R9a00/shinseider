@@ -13,6 +13,10 @@
   --serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
   --maxw: 44rem;
 }
+html[data-contest-stage="docs_only"] .outside-docs,
+html:not([data-contest-stage="open"]) .during-entry,
+html:not([data-contest-stage="docs_only"]) .during-docs,
+html:not([data-contest-stage="closed"]) .after-docs { display: none !important; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {

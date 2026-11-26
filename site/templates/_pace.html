@@ -1,7 +1,7 @@
 <div class="pace">
-  <p class="pace-message" id="pace-message"></p>
+  <p class="pace-message" id="pace-message"><span class="during-entry"></span><span class="during-docs">{{ docs_message }}</span><span class="after-docs">{{ closed_message }}</span></p>
   {% if not pace_compact %}
-  <div class="pace-plan-wrap" id="pace-plan-wrap" hidden>
+  <div class="pace-plan-wrap during-entry" id="pace-plan-wrap" hidden>
     <p class="muted pace-plan-head">今日から始めるなら:</p>
     <ol class="pace-plan" id="pace-plan"></ol>
     <p class="muted pace-note">※現経営者に対してどう対話を切り出したらいいか、エントリーしたいが説得が難しいなど、ございましたら<a href="ambassadors.html">アンバサダー</a>にご相談ください。</p>
@@ -21,13 +21,8 @@
     // JSTの暦日で数える（プレビュー等、base外で動く場合に備えて自前定義）
     var jd = function(x){ return new Date(new Date(x).toLocaleDateString('en-US', {timeZone: 'Asia/Tokyo'})); };
     var days = Math.round((jd(D.entry_deadline) - jd(now)) / 86400000);
-    var msgEl = root.querySelector('.pace-message');
-    if (!msgEl) return;
-    if (days < 0 || Date.now() > new Date(D.entry_deadline).getTime()) {
-      var docsOpen = D.docs_deadline && Date.now() <= new Date(D.docs_deadline).getTime();
-      msgEl.textContent = docsOpen ? D.closed_message_docs : D.closed_message;
-      return;
-    }
+    if (now >= new Date(D.entry_deadline)) return;
+    var msgEl = root.querySelector('.pace-message .during-entry');
     // 終盤（late_from 以降）は、データで定義した道筋を使う。今日の日付は日本時間の暦日で比べる
     function ymd(x){
       var d = jd(x);

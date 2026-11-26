@@ -1,20 +1,21 @@
 {% extends "base.html" %}
-{% block title %}今日から始める道筋 | {{ site_name }}{% endblock %}
-{% block desc %}アトツギ甲子園のエントリー締切（2026年11月25日18:00）まで、今日から始めて間に合うかの道筋を日付入りで示します。{% endblock %}
+{% block title %}応募手続きと大会日程 | {{ site_name }}{% endblock %}
+{% block desc %}第7回アトツギ甲子園のエントリー、応募書類の作成・提出、書類審査から決勝までの日程を確認できます。{% endblock %}
 {% block main %}
-<h1>今日から始める道筋</h1>
-<p class="lead">第7回アトツギ甲子園のエントリー締切は 2026年11月25日 18:00（書類提出は 11/27 12:00）。今日から始めた場合の現実的な進め方を、残り日数から逆算して表示しています。</p>
+<h1>応募手続きと大会日程</h1>
+<p class="lead during-entry">第7回アトツギ甲子園のエントリー締切は 2026年11月25日 18:00（書類提出は 11/27 12:00）。今日から始めた場合の現実的な進め方を、残り日数から逆算して表示しています。</p>
 
-<div class="cta-row cta-first">
+<div class="cta-row cta-first during-entry">
   <a class="btn primary big" href="entry.html">申請書の準備を始める（30分〜）</a>
   <a class="btn big" href="https://atotsugi-koshien.go.jp/" rel="noopener">公式サイトでエントリー</a>
 </div>
 
 <div class="card">
   {% include "_pace.html" %}
+  <div class="during-docs">{% include "_document_actions.html" %}</div>
 </div>
 
-<section id="late-facts">
+<section id="late-facts" class="during-entry">
   <h2>先に知っておくと、時間が浮くこと</h2>
   <p class="muted">{{ late.note }}（{{ late.checked }}確認）</p>
   <div class="fact-grid">
@@ -42,7 +43,7 @@
   </div>
 </section>
 
-<section>
+<section class="during-entry">
   <h2>フェーズごとの中身</h2>
   <ol class="ladder">
     <li class="ladder-step">
@@ -64,15 +65,15 @@
   </ol>
 </section>
 
-<section>
+<section id="tournament">
   <h2>エントリー後の日程</h2>
   <p>11月25日は最初の締切です。日程は書類審査、地方大会、決勝へと続き、補助金の加点はその後の公募で使います。</p>
   <ol class="roadmap">
     <li>
-      <span class="rm-when">いま<br>〜 11/25</span>
+      <span class="rm-when">〜 11/27</span>
       <div class="rm-body">
-        <strong>準備とエントリー</strong>
-        <p>出られるかの確認、現経営者との対話、エントリー、<a href="entry.html">応募書類づくり</a>、と進めます。ふだん使っているAIと相談しながらで構いません。<span class="muted">エントリー締切 11/25 18:00・書類提出 11/27 12:00</span></p>
+        <strong>エントリーと応募書類の提出</strong>
+        <p>エントリー締切は11/25 18:00。登録済みの方の応募書類の提出期限は {{ docs_deadline_label }} です。<a href="{{ submission_source }}">公式の提出手順</a>で詳細を確認できます。</p>
       </div>
     </li>
     <li>
@@ -106,7 +107,7 @@
   </ol>
 </section>
 
-<section>
+<section class="during-entry">
   <h2>まだ出られるか確かめていない場合</h2>
   <p><a href="check.html">30秒の確認</a>で、応募資格（39歳以下・後継予定者）と、その先の補助金の見立てがわかります。</p>
 </section>

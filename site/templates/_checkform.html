@@ -42,7 +42,7 @@ document.getElementById('check-form').addEventListener('submit', function(e){
   var jd = function(x){ return new Date(new Date(x).toLocaleDateString('en-US', {timeZone: 'Asia/Tokyo'})); };
   var days = Math.max(0, Math.round((jd(data.entry_deadline) - jd(Date.now())) / 86400000));
   // 締切時刻（18:00）を過ぎたら「間に合う」系の文言を一切出さない
-  var closed = Date.now() > new Date(data.entry_deadline).getTime();
+  var closed = Date.now() >= new Date(data.entry_deadline).getTime();
   var html = '';
   var koshienOK = (age === 'yes') && (pos === 'yes' || pos === 'alt') && (sme !== 'no');
   if (koshienOK) {
@@ -53,14 +53,13 @@ document.getElementById('check-form').addEventListener('submit', function(e){
         '<p>年齢と立場は要件に合っています。家業の企業規模や事業内容など、応募条件の詳細を公式要領で確認してください。「アトツギ甲子園の出場を検討している」と切り出せば、現在の代表に会社のことを聞く良い機会になります。</p>' +
         '<p class="muted">目安（中小企業基本法）: 製造業・建設業・運輸業などは資本金3億円以下または従業員300人以下、卸売業は1億円以下または100人以下、サービス業は5,000万円以下または100人以下、小売業は5,000万円以下または50人以下。</p>';
     }
-    if (closed) {
-      var docsOpen = data.docs_deadline && Date.now() <= new Date(data.docs_deadline).getTime();
-      html += '<p>' + (docsOpen ? data.closed_message_docs : data.closed_message) + '</p>';
-    } else {
+    if (!closed) {
       var pb = (data.pace_buckets || []).find(function(x){ return days >= x.min_days; });
-      html += '<p>エントリー締切（11/25 18:00）まで<strong>' + (days > 0 ? 'あと' + days + '日' : '本日18:00まで') + '</strong>。' + (pb ? pb.message : '') + '</p>' +
-        '<p>次の一歩は: <a href="schedule.html">今日から締切までの道筋を見る</a>。そのあと<a href="entry.html">申請書の準備を始める</a>（30分〜）</p>';
+      html += '<p class="during-entry">エントリー締切（11/25 18:00）まで<strong>' + (days > 0 ? 'あと' + days + '日' : '本日18:00まで') + '</strong>。' + (pb ? pb.message : '') + '</p>' +
+        '<p class="during-entry">次の一歩は: <a href="schedule.html">今日から締切までの道筋を見る</a>。そのあと<a href="entry.html">申請書の準備を始める</a>（30分〜）</p>';
     }
+    html += '<p class="during-docs">' + data.closed_message_docs + ' <a href="application.html">応募書類を作る・点検する →</a></p>' +
+      '<p class="after-docs">' + data.closed_message + '</p>';
   } else {
     html += '<h2>アトツギ甲子園：資格要件に合わない可能性</h2><p>年齢・立場・企業規模の要件は公式のエントリー要領で必ず確認してください（例外や詳細条件があります）。</p>';
   }

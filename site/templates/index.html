@@ -2,9 +2,20 @@
 {% block main %}
 <section class="hero">
 <div class="hero-main">
-  <p class="kicker entry-status" data-deadline="{{ entry_end }}">第7回アトツギ甲子園 エントリー受付中</p>
-  <p class="late-banner" id="late-banner" data-deadline="{{ entry_end }}" data-docs-deadline="{{ docs_deadline }}" hidden></p>
-  <h1><span class="hl-box">その構想、誰かに<br>本気で見てもらったことはありますか。</span></h1>
+  <p class="kicker">第7回アトツギ甲子園 <span class="during-entry">エントリー受付中</span><span class="during-docs">エントリー受付終了</span><span class="after-docs">応募書類受付終了</span></p>
+  <p class="late-banner during-entry" id="late-banner" hidden><a href="schedule.html"><strong></strong> 今日から締切までの進め方を見る →</a></p>
+  <h1><span class="hl-box during-entry">その構想、誰かに<br>本気で見てもらったことはありますか。</span><span class="hl-box during-docs">エントリーを済ませた方へ。<br>応募書類を仕上げましょう。</span><span class="hl-box after-docs">第7回の応募書類の受付は終了しました。</span><noscript>第7回の応募書類と大会日程</noscript></h1>
+  <div class="during-docs">
+    <p class="lead">提出期限は<strong>{{ docs_deadline_label }}（日本時間）</strong>です。事務局から届いた案内を確認し、作成した応募書類をPDFに変換して、指定の宛先にメールで提出してください。</p>
+    {% include "_document_actions.html" %}
+    <p><a href="{{ submission_source }}" rel="noopener">公式の提出手順を確認する →</a></p>
+  </div>
+  <div class="after-docs">
+    <p>提出した応募書類は書類審査に進みます。地方大会・決勝の日程は大会日程のページで確認できます。</p>
+    <a class="btn primary" href="schedule.html#tournament">今後の大会日程を見る</a>
+  </div>
+  <noscript><p>応募書類の提出期限は {{ docs_deadline_label }}（日本時間）です。<a href="application.html">応募書類の作成・点検</a> ／ <a href="{{ submission_source }}">公式の受付案内</a></p></noscript>
+  <div class="during-entry">
   <p class="lead lead-voices">
     <span class="voice">親は何も言ってくれないか、ダメ出しばかり。</span>
     <span class="voice">社員は何も言えないか、忖度をしてくれる。</span>
@@ -41,10 +52,19 @@
     <a class="btn primary" href="check.html">出られるか、30秒で確認する</a>
     <a class="btn" href="https://atotsugi-koshien.go.jp/" rel="noopener">公式サイトでエントリー</a>
   </div>
+  </div>
 </div>
 
 <aside class="hero-side">
-  <figure class="hero-map">
+  <section class="card during-docs">
+    <h2 class="tight">手元の原稿から進める</h2>
+    <ul>
+      <li>これから書く方は、<a href="entry.html#sprint">公式6項目に沿って下書きを作る</a></li>
+      <li>事務局の見本が手元にある方は、<a href="application.html#documents">見本に合わせて本文を組み立てる</a></li>
+      <li>完成稿がある方は、<a href="application.html#quality">提出前に内容を点検する</a></li>
+    </ul>
+  </section>
+  <figure class="hero-map outside-docs">
     <figcaption>
       <span class="hero-map-title">地方大会は、全国6ブロックで開催</span>
       <span class="hero-map-sub">2027年1月〜2月。出場（地方大会）から補助金審査の加点対象になります</span>
@@ -54,15 +74,15 @@
       {% for b in hero_blocks %}<span class="lg"><i style="background:{{ b.color }}"></i>{{ b.city }} {{ b.date }}</span>{% endfor %}
     </span>
   </figure>
-  <div class="hero-stats">
+  <div class="hero-stats outside-docs">
     <div class="stat"><b>39<i>歳以下</i></b><span>挑戦資格。1987年4月以降生まれの後継予定者</span></div>
     <div class="stat"><b>4<i>制度</i></b><span>出場で審査優遇される国の補助金（事業承継・M&A／省力化／Go-Tech／持続化）</span></div>
     <div class="stat"><b>6<i>ブロック</i></b><span>全国の地方大会。出場から補助金審査の加点対象</span></div>
   </div>
-  <div class="count-block" id="countdown" data-deadline="{{ entry_end }}" data-docs-deadline="{{ docs_deadline }}">
+  <div class="count-block during-entry" id="countdown">
     <div class="countdown">
       <span class="countdown-label">第7回エントリー締切<br>2026年11月25日 18:00 まで</span>
-      <span class="countdown-num" id="countdown-days">—</span><span class="countdown-unit">日</span>
+      <span class="countdown-num days-left" id="countdown-days">—</span><span class="countdown-unit">日</span>
     </div>
     <p class="countdown-more"><a href="schedule.html">いまから始めても間に合う？ 今日から始める場合の道筋 →</a></p>
   </div>
@@ -73,14 +93,19 @@
   <h2>ページ案内</h2>
   <p>応募書類の材料整理と提出前の見直しを支援します。公式様式への再構成・最終確認・提出は別途必要です。</p>
   <nav class="doors">
-    <a class="door" href="check.html">
+    <a class="door" href="application.html">
+      <span class="door-t">応募書類の作成・点検</span>
+      <span class="door-d">公式6項目に沿って本文をまとめ、完成稿を点検します</span>
+      <span class="door-arrow">→</span>
+    </a>
+    <a class="door during-entry" href="check.html">
       <span class="door-t">出られるかの確認</span>
       <span class="door-d">対象は39歳以下・代表になる前の後継予定者（親族外も含む）。30秒で確かめられます</span>
       <span class="door-arrow">→</span>
     </a>
     <a class="door" href="schedule.html">
-      <span class="door-t">締切までの道筋</span>
-      <span class="door-d">今日から11/25までにやることを、日付入りで並べます</span>
+      <span class="door-t">大会日程と手続き</span>
+      <span class="door-d">エントリー、書類提出、書類審査から決勝までの日程を確認できます</span>
       <span class="door-arrow">→</span>
     </a>
     <a class="door" href="ambassadors.html">
@@ -133,46 +158,21 @@
     <div class="figure-num">1,000<span class="figure-unit">万円</span></div>
     <div class="figure-sub">基本800万円・賃上げ要件を満たせば1,000万円／補助率 最大2/3（800万円超の部分は1/2以内） <span class="muted">（15次公募要領・2026年8月6日確認）</span></div>
   </div>
-  <p>この補助金の審査で、出場者（地方予選含む）は公式に加点されます。地方大会出場者の発表は2026年12月中旬予定です。加点の適用は申請する公募回の要領で確認してください。<strong>いまのエントリーは、将来の投資の準備を兼ねます。</strong></p>
+  <p>この補助金の審査で、出場者（地方予選含む）は公式に加点されます。地方大会出場者の発表は2026年12月中旬予定です。加点の適用は申請する公募回の要領で確認してください。</p>
   <a class="btn small" href="subsidy.html">この補助金の詳細（要件・加点・審査観点）→</a>
 </section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"シンセイダー","alternateName":"アトツギ甲子園の準備室","url":"https://shinseider.onrender.com/"}</script>
 {% endblock %}
 {% block scripts %}
 <script>
-(function(){
-  var el = document.getElementById('countdown');
-  var v = el.getAttribute('data-deadline');
-  if (entryClosed(v)) {
-    var docs = el.getAttribute('data-docs-deadline');
-    el.innerHTML = '<p class="muted">' + ((docs && !entryClosed(docs))
-      ? 'エントリー受付は終了しました。エントリー済みの方は、応募書類の提出を11/27 12:00までに。'
-      : '第7回の受付は終了しました。') + '</p>';
-    return;
+if (document.documentElement.dataset.contestStage === 'open') {
+  const days = daysLeftJst({{ entry_deadline | tojson }});
+  if (days <= 20) {
+    const banner = document.getElementById('late-banner');
+    banner.querySelector('strong').textContent = days > 0
+      ? 'エントリー締切まであと' + days + '日。' : '本日18:00がエントリー締切です。';
+    banner.hidden = false;
   }
-  document.getElementById('countdown-days').textContent = Math.max(0, daysLeftJst(v));
-})();
-// 締切が近い時期だけ、ファーストビューに道筋への案内を出す（残り20日以内。締切後は書類提出の案内に切り替え）
-(function(){
-  var el = document.getElementById('late-banner');
-  if (!el) return;
-  var entry = el.getAttribute('data-deadline'), docs = el.getAttribute('data-docs-deadline');
-  var strong, text, href;
-  if (!entryClosed(entry)) {
-    var d = Math.max(0, daysLeftJst(entry));
-    if (d > 20) return;
-    strong = d > 0 ? 'エントリー締切まであと' + d + '日。' : '本日18:00がエントリー締切です。';
-    text = d > 0 ? '今からでも間に合う進め方を、今日やることから順に見る →' : '今日やることを順に見る →';
-    href = 'schedule.html';
-  } else if (docs && !entryClosed(docs)) {
-    strong = 'エントリー済みの方へ。';
-    text = '応募書類の提出は11/27 12:00まで。応募書類の準備へ →';
-    href = 'entry.html';
-  } else { return; }
-  var a = document.createElement('a'), b = document.createElement('strong');
-  a.href = href; b.textContent = strong;
-  a.appendChild(b); a.appendChild(document.createTextNode(text));
-  el.appendChild(a); el.hidden = false;
-})();
+}
 </script>
 {% endblock %}
