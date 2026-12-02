@@ -3,18 +3,16 @@
 {% block desc %}チェックの結果・エントリー文・フカボリの進み具合をまとめて確認できます。入力はあなたのパソコンやスマホにのみ保存されます。{% endblock %}
 {% block main %}
 <div class="status-strip">
-  <span class="entry-status" data-deadline="{{ entry_end }}">第7回アトツギ甲子園 エントリー受付中</span>
-  <span class="sep">｜</span>
-  <span class="deadline-line">エントリー締切 11/25 18:00（あと<strong class="days-left" data-deadline="{{ entry_end }}" data-docs-deadline="{{ docs_deadline }}">—</strong>日）</span>
-  <span class="sep">｜</span>
-  <span>書類提出 11/27 12:00</span>
-  <span class="sep">｜</span>
-  <a href="schedule.html">道筋 →</a>
+  <span class="during-entry">第7回アトツギ甲子園 エントリー締切 11/25 18:00（あと<strong class="days-left">—</strong>日）</span>
+  <span class="during-docs">エントリー受付終了 ／ 応募書類の提出は {{ docs_deadline_label }} まで</span>
+  <a class="during-docs" href="application.html">応募書類を作る・点検する →</a>
+  <span class="after-docs">第7回の応募書類の受付は終了しました。</span>
+  <a href="schedule.html">大会日程 →</a>
 </div>
 
 <section class="tool-head">
   <h1>進み具合<span class="ws-tag">試作版</span></h1>
-  <p class="lead">ここまでの進み具合と、11/25までにやることをまとめた画面です。入力はあなたのパソコンやスマホにだけ保存され、サイト側に送信されることはありません。</p>
+  <p class="lead">保存した骨子や下書きから、応募書類の作成を再開できます。入力はあなたのパソコンやスマホにだけ保存され、サイト側に送信されることはありません。</p>
 </section>
 
 <div class="card ws-status" id="ws-status" hidden>
@@ -69,11 +67,11 @@
 </section>
 
 <section>
-  <h2>これからの道筋</h2>
+  <h2>準備から地方大会までの日程</h2>
   <ol class="timeline">
-    <li><strong>いま</strong> — 出られるかを確かめ、現経営者に伝える。日付入りの進め方は<a href="schedule.html">道筋のページ</a>に</li>
-    <li><strong>〜11/25 18:00</strong> — エントリー（<a href="https://atotsugi-koshien.go.jp/" rel="noopener">公式サイト</a>）。応募書類の完成を待たなくてよい。完了すると応募書類のサンプルフォーマットが届く</li>
-    <li><strong>〜11/27 12:00</strong> — 材料を指定のページ構成に再構成して、応募書類のPDFをメールで提出。受付期間内は出し直せる</li>
+    <li class="during-entry"><strong>いま</strong> — 出られるかを確かめ、現経営者に伝える。日付入りの進め方は<a href="schedule.html">道筋のページ</a>に</li>
+    <li class="during-entry"><strong>〜11/25 18:00</strong> — エントリー（<a href="https://atotsugi-koshien.go.jp/" rel="noopener">公式サイト</a>）。応募書類の完成を待たなくてよい。完了すると応募書類のサンプルフォーマットが届く</li>
+    <li><strong>〜11/27 12:00</strong> — 材料を指定のページ構成に再構成して、応募書類のPDFをメールで提出。受付期間内に限り再提出可</li>
     <li><strong>2027/1/19–2/8</strong> — 地方大会。ここまで進むと補助金審査の加点対象</li>
     <li><strong>2027年公募〜</strong> — 各公募の要領で加点の適用条件を確認して補助金を検討</li>
   </ol>

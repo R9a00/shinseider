@@ -11,7 +11,7 @@ class PaceTest(unittest.TestCase):
     plan=s.get_pace_plan();text=str(plan)
     self.assertNotIn('明日',text);self.assertNotIn('11/24まで',text);self.assertIn('11/27 12:00',text)
     self.assertIn('今日18:00まで' if '11-25' in stamp else '今日（推奨）',text)
-  for stamp,stage in [('2026-11-25T18:01:00+09:00','docs_only'),('2026-11-27T12:01:00+09:00','closed')]:
+  for stamp,stage in [('2026-11-25T18:00:00+09:00','docs_only'), ('2026-11-27T11:59:59+09:00','docs_only'), ('2026-11-27T12:00:00+09:00','closed')]:
    with patch.object(s,'_now',return_value=datetime.datetime.fromisoformat(stamp)):
     result=s.get_pace_plan();self.assertEqual(result['stage'],stage);self.assertNotIn('plan',result)
 

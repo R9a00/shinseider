@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-contest-stage="{{ build_stage }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,6 +18,25 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+(function () {
+  const entryEnd = Date.parse({{ entry_deadline | tojson }});
+  const docsEnd = Date.parse({{ docs_deadline | tojson }});
+  let timer;
+  function updateStage() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const stage = now < entryEnd ? 'open' : now < docsEnd ? 'docs_only' : 'closed';
+    document.documentElement.dataset.contestStage = stage;
+    if (stage !== 'closed') {
+      const next = stage === 'open' ? entryEnd : docsEnd;
+      timer = setTimeout(updateStage, Math.min(next - now, 2147483647));
+    }
+  }
+  updateStage();
+  window.addEventListener('pageshow', updateStage);
+})();
+</script>
 <link rel="stylesheet" href="static/style.css">
 <script src="static/application-core.js"></script>
 <script src="static/project-store.js"></script>
@@ -31,8 +50,8 @@
     <a class="brand" href="index.html"><img class="brand-logo" src="static/logo.png?v=2" alt="シンセイダー"><span class="brand-sub">アトツギ甲子園の準備室</span></a>
     <nav aria-label="サイト内">
       {# 前半=やること（行動順）、区切りの後=知ること。現在地は .on で表示 #}
-      <a href="check.html" {% if page == 'check' %}class="on" aria-current="page"{% endif %}>出られるか</a>
-      <a href="schedule.html" {% if page == 'schedule' %}class="on" aria-current="page"{% endif %}>間に合うか</a>
+      <a href="check.html" {% if page == 'check' %}class="on" aria-current="page"{% endif %}>応募資格</a>
+      <a href="schedule.html" {% if page == 'schedule' %}class="on" aria-current="page"{% endif %}>大会日程</a>
       <a href="entry.html" {% if page == 'entry' %}class="on" aria-current="page"{% endif %}>申請書の準備</a>
       <a href="application.html" {% if page == 'application' %}class="on" aria-current="page"{% endif %}>作成・点検</a>
       <a href="ambassadors.html" {% if page == 'ambassadors' %}class="on" aria-current="page"{% endif %}>相談できる人</a>
@@ -42,7 +61,9 @@
       <a href="subsidy.html" {% if page == 'subsidy' %}class="on" aria-current="page"{% endif %}>補助金</a>
       <a href="trust.html" {% if page == 'trust' %}class="on" aria-current="page"{% endif %}>情報源</a>
     </nav>
-    <a class="days-chip" href="schedule.html" title="今日から始める場合の道筋">エントリー締切まで<b class="days-left" data-deadline="{{ entry_deadline }}" data-docs-deadline="{{ docs_deadline }}">—</b>日</a>
+    <a class="days-chip during-entry" href="schedule.html">エントリー締切まで<b class="days-left">—</b>日</a>
+    <a class="days-chip during-docs" href="application.html">書類提出 {{ docs_deadline_label }}まで</a>
+    <a class="days-chip after-docs" href="schedule.html#tournament">第7回の受付終了</a>
   </header>
 </div>
 <main>
@@ -58,22 +79,8 @@ function daysLeftJst(v){
   var f = function(x){ return new Date(new Date(x).toLocaleDateString('en-US', {timeZone: 'Asia/Tokyo'})); };
   return Math.round((f(v) - f(Date.now())) / 86400000);
 }
-// 締切時刻（ISOに+09:00と18:00を含む）を過ぎたかの厳密判定
-function entryClosed(v){ return Date.now() > new Date(v).getTime(); }
-document.querySelectorAll('.entry-status').forEach(function(el){
-  if (entryClosed(el.dataset.deadline)) el.textContent = '第7回アトツギ甲子園 エントリー受付終了';
-});
 document.querySelectorAll('.days-left').forEach(function(el){
-  var v = el.getAttribute('data-deadline');
-  if (entryClosed(v)) {
-    var wrap = el.closest('.days-chip, .deadline-line');
-    var docs = el.getAttribute('data-docs-deadline');
-    if (wrap) {
-      wrap.textContent = (docs && !entryClosed(docs)) ? '書類提出は11/27 12:00まで' : '第7回の受付は終了しました';
-    } else { el.textContent = '0'; }
-  } else {
-    el.textContent = Math.max(0, daysLeftJst(v));
-  }
+  el.textContent = Math.max(0, daysLeftJst({{ entry_deadline | tojson }}));
 });
 </script>
 <script data-goatcounter="https://shinseider.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

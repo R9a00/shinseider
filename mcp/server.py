@@ -73,9 +73,9 @@ def _days_left_jst(deadline: datetime) -> int:
 
 def _stage() -> str:
     now = _now()
-    if now <= ENTRY_END:
+    if now < ENTRY_END:
         return "open"
-    if now <= DOCS_END:
+    if now < DOCS_END:
         return "docs_only"
     return "closed"
 
@@ -100,7 +100,7 @@ def get_deadlines() -> dict:
         "stage": stage,
         "days_to_entry": days if stage == "open" else 0,
         "message": pace_msg,
-        "note": "煽る対象はエントリー登録。登録さえ済めば書類提出まで約2日ある。",
+        "note": "応募書類の提出対象は、期限内にエントリーを完了した方です。",
         "provenance": SCHEDULE["entry_period"].get("provenance"),
         "disclaimer": DISCLAIMER,
     }
