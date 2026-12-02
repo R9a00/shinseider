@@ -4,17 +4,28 @@
 <div class="hero-main">
   <p class="kicker">第7回アトツギ甲子園 <span class="during-entry">エントリー受付中</span><span class="during-docs">エントリー受付終了</span><span class="after-docs">応募書類受付終了</span></p>
   <p class="late-banner during-entry" id="late-banner" hidden><a href="schedule.html"><strong></strong> 今日から締切までの進め方を見る →</a></p>
-  <h1><span class="hl-box during-entry">その構想、誰かに<br>本気で見てもらったことはありますか。</span><span class="hl-box during-docs">エントリーを済ませた方へ。<br>応募書類を仕上げましょう。</span><span class="hl-box after-docs">第7回の応募書類の受付は終了しました。</span><noscript>第7回の応募書類と大会日程</noscript></h1>
+  <h1><span class="hl-box during-entry">その構想、誰かに<br>本気で見てもらったことはありますか。</span><span class="hl-box during-docs">エントリーを済ませた方へ。<br>応募書類を仕上げましょう。</span><span class="hl-box after-docs">第7回の応募書類の受付は終了しました。</span></h1>
   <div class="during-docs">
     <p class="lead">提出期限は<strong>{{ docs_deadline_label }}（日本時間）</strong>です。事務局から届いた案内を確認し、作成した応募書類をPDFに変換して、指定の宛先にメールで提出してください。</p>
     {% include "_document_actions.html" %}
     <p><a href="{{ submission_source }}" rel="noopener">公式の提出手順を確認する →</a></p>
   </div>
   <div class="after-docs">
-    <p>提出した応募書類は書類審査に進みます。地方大会・決勝の日程は大会日程のページで確認できます。</p>
-    <a class="btn primary" href="schedule.html#tournament">今後の大会日程を見る</a>
+    <p class="lead">エントリーは11/25 18:00、応募書類は{{ docs_deadline_label }}で締め切られました。いまは書類審査の期間（12/1〜12/10）です。</p>
+    <h2 class="tight">応募書類を提出した方へ</h2>
+    <ul>
+      <li>エントリー後に事務局から届いた案内メールへの回答とプロフィール写真は、メール到着から10日以内に送ります。まだの方は案内メールを確認してください。</li>
+      <li>地方大会出場者の発表は12月中旬頃です。地方大会へ進む方には、大会までにピッチ資料のブラッシュアップが依頼されます。</li>
+      <li>地方大会は2027年1月19日〜2月8日（全国6ブロック）、決勝大会は2月26日です。</li>
+    </ul>
+    <p class="muted">出典: 公式サイトの<a href="https://atotsugi-koshien.go.jp/about" rel="noopener">開催概要</a>・<a href="{{ submission_source }}" rel="noopener">エントリー・推薦の流れ</a>・<a href="https://atotsugi-koshien.go.jp/regional_tournament" rel="noopener">地方大会</a>（2026-12-02確認）</p>
+    <h2 class="tight">今回は応募できなかった方へ</h2>
+    <p>次回の募集時期は、まだ発表されていません（2026-12-02時点）。骨子づくりと点検の道具は引き続き使えます。このブラウザに保存した下書きも残っています。</p>
+    <div class="cta-row">
+      <a class="btn primary" href="schedule.html#tournament">今後の大会日程を見る</a>
+      <a class="btn" href="workspace.html">保存した下書きを見る</a>
+    </div>
   </div>
-  <noscript><p>応募書類の提出期限は {{ docs_deadline_label }}（日本時間）です。<a href="application.html">応募書類の作成・点検</a> ／ <a href="{{ submission_source }}">公式の受付案内</a></p></noscript>
   <div class="during-entry">
   <p class="lead lead-voices">
     <span class="voice">親は何も言ってくれないか、ダメ出しばかり。</span>

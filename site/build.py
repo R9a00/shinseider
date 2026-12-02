@@ -390,6 +390,15 @@ def ambassadors_ctx(amb):
     }
 
 
+def contest_stage(now, entry_end, docs_end):
+    """open / docs_only / closed。境界の時刻ちょうどは次の段階（画面のJSとMCPと同じ）"""
+    if now < dt.datetime.fromisoformat(str(entry_end)):
+        return "open"
+    if now < dt.datetime.fromisoformat(str(docs_end)):
+        return "docs_only"
+    return "closed"
+
+
 def main():
     import urllib.parse
     subsidy = load("jigyo_shokei_ma.yaml")["subsidy"]
@@ -437,6 +446,8 @@ def main():
     env.globals["entry_deadline"] = entry_end  # ヘッダーの締切チップ用（全ページ）
     env.globals["docs_deadline"] = docs_end    # 書類提出締切（チップ・カウントダウンの第二段階表示用）
 
+    # ビルド時点の段階を<html>の初期値にする。JSが動かない閲覧でも、終わった受付を受付中と見せない
+    env.globals["build_stage"] = contest_stage(dt.datetime.now(dt.timezone.utc), entry_end, docs_end)
     env.globals["docs_deadline_label"] = dt.datetime.fromisoformat(docs_end).strftime("%m/%d %H:%M")
     env.globals["submission_source"] = benefit["event"]["application_process"]["provenance"]["source_url"]
     env.globals["closed_message"] = entry_def["pace"]["closed_message"]

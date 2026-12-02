@@ -16,7 +16,8 @@
 html[data-contest-stage="docs_only"] .outside-docs,
 html:not([data-contest-stage="open"]) .during-entry,
 html:not([data-contest-stage="docs_only"]) .during-docs,
-html:not([data-contest-stage="closed"]) .after-docs { display: none !important; }
+html:not([data-contest-stage="closed"]) .after-docs,
+html[data-contest-stage="closed"] .before-close { display: none !important; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {

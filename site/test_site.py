@@ -264,7 +264,30 @@ def run(base):
                     expect(primary).to_have_attribute('href', 'schedule.html#tournament')
                     expect(bp.locator('.days-chip:visible')).to_have_text('第7回の受付終了')
                     assert 'メールで提出してください' not in bp.inner_text('main')
+                    # 提出した人がこの先やることと、応募できなかった人の行き先が見える
+                    hero = bp.locator('.hero-main')
+                    for phrase in ['書類審査の期間（12/1〜12/10）', 'プロフィール写真', '12月中旬頃', '2月26日', '次回の募集時期']:
+                        expect(hero).to_contain_text(phrase)
+                    bp.get_by_role('link', name='保存した下書きを見る').click()
+                    expect(bp).to_have_url(f'{base}/workspace.html')
+                    bp.goto(f'{base}/schedule.html')
+                    expect(bp.locator('#tournament')).to_contain_text('締め切られました')
+                    assert '提出期限は' not in bp.inner_text('main')
+                    bp.goto(f'{base}/entry.html')
+                    assert '提出期限は' not in bp.inner_text('main')
             boundary.close()
+        # JSが動かない閲覧でも、ビルド時刻の段階で表示される（受付終了後に「受付中」を見せない）
+        sys.path.insert(0, str(ROOT / 'site'))
+        from build import contest_stage
+        import datetime as _dt
+        built = contest_stage(_dt.datetime.now(_dt.timezone.utc), '2026-11-25T18:00+09:00', '2026-11-27T12:00+09:00')
+        nojs = browser.new_context(java_script_enabled=False)
+        np_ = nojs.new_page()
+        np_.goto(f'{base}/index.html')
+        assert np_.locator('html').get_attribute('data-contest-stage') == built
+        kicker = np_.locator('.hero-main .kicker').inner_text()
+        assert ('受付中' in kicker) == (built == 'open'), kicker
+        nojs.close()
         # An already-open tab must switch its main action without a reload.
         transition = browser.new_context(timezone_id='America/Los_Angeles')
         transition.route('**/*', lambda route: route.continue_() if route.request.url.startswith(base) else route.fulfill(status=200, body=''))
